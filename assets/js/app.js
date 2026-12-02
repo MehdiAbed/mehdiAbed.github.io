@@ -197,8 +197,8 @@
     const domains = h(
       "section",
       { class: "block" },
-      h("h2", null, txt(CV.domains.title)),
-      h("p", { class: "domains" }, txt(CV.domains.items))
+      h("h2", null, I.t("domains")),
+      h("p", { class: "domains" }, txt(CV.profile.domains))
     );
 
     const education = h(
@@ -282,8 +282,12 @@
       "article",
       { class: "cvdoc" },
       head,
-      block(I.t("profile"), h("p", null, txt(p.summary))),
-      block(txt(CV.domains.title), h("p", null, txt(CV.domains.items))),
+      block(
+        I.t("profile"),
+        h("p", null, txt(p.summary)),
+        h("p", { class: "profile-line" }, h("b", null, I.t("stack") + " "), txt(p.stack)),
+        h("p", { class: "profile-line" }, h("b", null, I.t("domains") + " "), txt(p.domains))
+      ),
       block(
         I.t("skills"),
         h(
@@ -581,7 +585,11 @@
       h("ul", { class: "contact" }, contactItems())
     );
 
-    const intro = h("section", { class: "d-intro" }, h("h2", null, I.t("profile")), h("p", { class: "lead" }, txt(p.summary)));
+    const intro = h("section", { class: "d-intro" }, h("h2", null, I.t("profile")),
+      h("p", { class: "lead" }, txt(p.summary)),
+      h("p", { class: "profile-line" }, h("b", null, I.t("stack")), txt(p.stack)),
+      h("p", { class: "profile-line" }, h("b", null, I.t("domains")), txt(p.domains))
+    );
 
     const timeline = h(
       "section",
@@ -601,7 +609,6 @@
       "section",
       { class: "panel two" },
       h("div", null, h("h2", null, I.t("languages")), h("ul", { class: "edu" }, p.languages.map((l) => h("li", null, h("b", null, txt(l.name)), " — ", txt(l.level))))),
-      h("div", null, h("h2", null, I.t("domains")), h("p", null, txt(CV.domains.items))),
       h("div", null, h("h2", null, I.t("personal")), h("p", null, txt(CV.softSkills)))
     );
 

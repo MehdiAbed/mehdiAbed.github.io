@@ -177,6 +177,8 @@ a:hover { text-decoration-thickness: 2px; }
 .cvdoc .role { color: var(--accent); font-weight: 700; font-size: 10.5pt; margin-top: 2px; }
 .cvdoc .years { color: var(--muted); font-size: 9.5pt; }
 .cv-block { margin-top: 12px; }
+.profile-line { margin-top: 4px; font-size: 9.4pt; color: var(--muted); }
+.profile-line b { color: var(--accent); margin-right: 6px; }
 .cvdoc h2 {
   font-family: var(--sans); font-size: 8.8pt; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase;
   color: var(--accent); margin-bottom: 6px; padding-bottom: 3px; border-bottom: 1px solid var(--rule);

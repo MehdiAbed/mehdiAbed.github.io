@@ -113,10 +113,10 @@
   const profile = {
     name: "Mehdi ABED",
     title: L(
-      "Ingénieur Étude et Développement — Java / Angular / .NET",
-      "Software Engineer — Java / Angular / .NET"
+      "Ingénieur logiciel senior · Java · .NET · Angular",
+      "Senior Software Engineer · Java · .NET · Angular"
     ),
-    years: L("10 ans d'expérience", "10 years of experience"),
+    years: L("10+ ans d'expérience", "10+ years of experience"),
     location: L("Île-de-France", "Paris area, France"),
     // E-mail volontairement non écrit en clair dans le HTML (anti-spam) : assemblé par app.js.
     email: { user: "mahdi.abed2", domain: "gmail.com" },
@@ -126,13 +126,17 @@
       { name: L("Français", "French"), level: L("Courant", "Fluent") },
       { name: L("Anglais", "English"), level: L("Professionnel", "Professional") },
     ],
-    summaryShort: L(
-      "Ingénieur avec dix ans d'expérience dans le secteur bancaire et financier. Back-end Java (17 / 21 / 25) et C# / .NET Core, front Angular, bases PostgreSQL, Oracle et SQL Server, CI/CD et sécurité (Keycloak). Référent technique : architecture, qualité du code, livraison et mentorat.",
-      "Engineer with ten years of experience in banking and finance. Back-end in Java (17 / 21 / 25) and C# / .NET Core, Angular front-ends, PostgreSQL, Oracle and SQL Server databases, CI/CD and security (Keycloak). Technical lead: architecture, code quality, delivery and mentoring."
-    ),
     summary: L(
-      "Ingénieur informatique confirmé avec environ dix ans d'expérience dans la conception, le développement et la mise en œuvre de solutions logicielles pour le secteur bancaire et financier. Mehdi maîtrise le développement back-end en Java (17, 21, 25) et en C# / .NET Core, ainsi que la conception d'API RESTful (JAX-RS) et de web-services SOAP. Côté front-end, il travaille avec Angular, AngularJS et React. Il intervient sur l'ensemble de la chaîne : architecture applicative et base de données (PostgreSQL, Oracle, SQL Server), sécurité (Keycloak / OAuth2-OIDC), industrialisation CI/CD (Jenkins, Docker, Kubernetes) et qualité logicielle (TDD, revue de code, SonarQube). Il participe activement aux cérémonies Agile et a piloté plusieurs problématiques d'architecture et de performance.",
-      "Seasoned software engineer with about ten years of experience designing, building and delivering software solutions for the banking and financial sector. Mehdi masters back-end development in Java (17, 21, 25) and C# / .NET Core, and designs RESTful APIs (JAX-RS) and SOAP web services. On the front end he works with Angular, AngularJS and React. He covers the whole chain: application and database architecture (PostgreSQL, Oracle, SQL Server), security (Keycloak / OAuth2-OIDC), CI/CD (Jenkins, Docker, Kubernetes) and software quality (TDD, code review, SonarQube). He takes an active part in Agile ceremonies and has led several architecture and performance topics."
+      "Ingénieur logiciel senior avec plus de 10 ans d'expérience dans le développement de systèmes back-end et d'applications web pour les banques et les institutions financières. Je conçois des API et des traitements batch, je modélise et j'optimise des bases de données, et je mène les évolutions de la spécification jusqu'à la mise en production.",
+      "Senior software engineer with 10+ years of experience building back-end systems and web applications for banks and financial institutions. I design APIs and batch processing, model and tune databases, and take features from specification to production."
+    ),
+    stack: L(
+      "Java, Spring Boot, C#/.NET, Angular · PostgreSQL, Oracle, SQL Server · Keycloak (OAuth2/OIDC) · Docker, Kubernetes, Jenkins, AWS · JUnit, SonarQube",
+      "Java, Spring Boot, C#/.NET, Angular · PostgreSQL, Oracle, SQL Server · Keycloak (OAuth2/OIDC) · Docker, Kubernetes, Jenkins, AWS · JUnit, SonarQube"
+    ),
+    domains: L(
+      "Banque centrale, finance de marché, post-marché, gestion du collatéral, gestion de portefeuille, reporting réglementaire",
+      "Central banking, market finance, post-trade, collateral management, portfolio management, regulatory reporting"
     ),
   };
 
@@ -247,14 +251,6 @@
       ],
     },
   ];
-
-  const domains = {
-    title: L("Domaines métier", "Business domains"),
-    items: L(
-      "Banque · Banque centrale · Finance de marché · Post-marché · Gestion de portefeuille · Conformité · Fiduciaire (billets, transport de fonds) · Crédits & collatéral · Reporting réglementaire (BCE) · Core banking",
-      "Banking · Central banking · Capital markets · Post-trade · Portfolio management · Compliance · Cash logistics (banknotes, cash-in-transit) · Credit & collateral · Regulatory reporting (ECB) · Core banking"
-    ),
-  };
 
   /* ------------------------------------------------------------------ *
    * Expériences
@@ -694,5 +690,5 @@
     "Team spirit · Curiosity · Problem solving · Strategic thinking · Motivation · Organisation"
   );
 
-  window.CV = { tech, chipGroups, profile, skills, domains, experiences, personalProjects, education, softSkills };
+  window.CV = { tech, chipGroups, profile, skills, experiences, personalProjects, education, softSkills };
 })();
