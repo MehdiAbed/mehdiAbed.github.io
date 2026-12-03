@@ -35,9 +35,40 @@
   const techLabel = (id) => (CV.tech[id] ? CV.tech[id].label : null);
 
   function skillItem(item) {
-    if (typeof item === "string") return { label: CV.tech[item].label, tech: item };
-    return { label: txt(item.label), tech: item.tech || null };
+    if (typeof item === "string") {
+      const t = CV.tech[item];
+      return { label: t.label, tech: item, tip: t.tip ? txt(t.tip) : null };
+    }
+    return { label: txt(item.label), tech: item.tech || null, tip: item.tip ? txt(item.tip) : null };
   }
+
+  /* Pastille technologique ; avec `tip`, elle devient focusable et affiche une infobulle (survol, clavier, toucher).
+     La définition est aussi lue par les lecteurs d'écran (aria-describedby). Pas d'infobulle à l'impression. */
+  let tipSeq = 0;
+  function tagItem(label, cls, tip) {
+    if (!tip) return h("li", { class: cls }, label);
+    const id = "tip-" + ++tipSeq;
+    const li = h("li", { class: cls + " has-tip", tabindex: "0", "aria-describedby": id }, label, h("span", { class: "tip", role: "tooltip", id }, tip));
+    const place = () =>
+      requestAnimationFrame(() => {
+        const t = li.querySelector(".tip");
+        t.style.transform = "";
+        const r = t.getBoundingClientRect();
+        const vw = document.documentElement.clientWidth;
+        let dx = 0;
+        if (r.right > vw - 8) dx = vw - 8 - r.right;
+        if (r.left + dx < 8) dx = 8 - r.left;
+        if (dx) t.style.transform = `translateX(${Math.round(dx)}px)`;
+      });
+    li.addEventListener("mouseenter", place);
+    li.addEventListener("focus", place);
+    li.addEventListener("click", () => li.focus());
+    return li;
+  }
+  document.addEventListener("keydown", (e) => {
+    const a = document.activeElement;
+    if (e.key === "Escape" && a && a.classList && a.classList.contains("has-tip")) a.blur();
+  });
 
   /** Une techno (id du catalogue) appartient-elle à l'un des filtres sélectionnés ? */
   function techMatches(id, selected) {
@@ -473,7 +504,9 @@
     return h(
       "ul",
       { class: "tags" },
-      ids.map((t) => h("li", { class: `tag fam-${techFamily(t)}` + (techMatches(t, state.selected) ? " hit" : "") }, techLabel(t)))
+      ids.map((t) =>
+        tagItem(techLabel(t), `tag fam-${techFamily(t)}` + (techMatches(t, state.selected) ? " hit" : ""), CV.tech[t].tip ? txt(CV.tech[t].tip) : null)
+      )
     );
   }
 
@@ -563,7 +596,7 @@
                 const sk = skillItem(it);
                 const fam = sk.tech ? techFamily(sk.tech) : "misc";
                 const hit = sk.tech && techMatches(sk.tech, state.selected);
-                return h("li", { class: `tag fam-${fam}` + (hit ? " hit" : "") }, sk.label);
+                return tagItem(sk.label, `tag fam-${fam}` + (hit ? " hit" : ""), sk.tip);
               })
             )
           )

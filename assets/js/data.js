@@ -5,6 +5,11 @@
  * Contenu établi à partir du CV « CV_Mehdi_ABED.pdf » (version Java / Angular / .NET).
  * Banque de France : DDAC (2023 – 2024, un peu moins d'un an) puis GOLFI (2024 – 2026, un peu plus de deux ans),
  * selon les précisions de Mehdi ; le détail DDAC vient de l'ancienne version .NET du CV.
+ *
+ * Mise à jour du 3 décembre 2026 (précisions de Mehdi sur GOLFI) : migrations Java 8 → 17 → 21 et WildFly 20 → 26 → 31,
+ * refonte du front d'AngularJS vers Angular 18, états de suivi JasperReports ; « .NET Core » renommé « .NET » ;
+ * infobulles (champ `tip`) sur les technologies de la page détaillée.
+ * Ce portfolio est la source de référence du CV : le carnet de révision doit s'y aligner.
  */
 (function () {
   const L = (fr, en) => ({ fr, en });
@@ -25,12 +30,14 @@
     jaxws: { label: "JAX-WS / CXF", chips: ["java"] },
     hibernate: { label: "Hibernate / JPA", chips: ["java"] },
     wildfly: { label: "WildFly", chips: ["java"] },
+    jakarta: { label: "Jakarta EE", chips: ["java"] },
+    jasperreports: { label: "JasperReports", chips: ["java"] },
     maven: { label: "Maven", chips: ["java"] },
     junit: { label: "JUnit", chips: ["java", "tests"] },
     mockito: { label: "Mockito", chips: ["java", "tests"] },
 
     csharp: { label: "C#", chips: ["dotnet"] },
-    "dotnet-core": { label: ".NET Core", chips: ["dotnet"] },
+    "dotnet-core": { label: ".NET", chips: ["dotnet"] },
     dotnet: { label: ".NET", chips: ["dotnet"] },
     nhibernate: { label: "NHibernate", chips: ["dotnet"] },
     wpf: { label: "WPF", chips: ["dotnet"] },
@@ -65,6 +72,62 @@
     cicd: { label: "CI/CD", chips: ["jenkins"] },
     devsecops: { label: "DevSecOps", chips: ["keycloak"] },
   };
+
+
+  /* ------------------------------------------------------------------ *
+   * Infobulles (page détaillée : survol, focus clavier ou toucher)
+   * Une courte définition par mot-clé technique ; les libellés libres des compétences
+   * portent leur propre `tip`. Texte neutre : définition du terme, jamais une affirmation sur Mehdi.
+   * ------------------------------------------------------------------ */
+  const tips = {
+    java11: L("Version à support long (LTS) de Java, sortie en 2018.", "Long-term-support (LTS) version of Java, released in 2018."),
+    java17: L("Version à support long (LTS) de Java, sortie en 2021.", "Long-term-support (LTS) version of Java, released in 2021."),
+    java21: L("Version à support long (LTS) de Java, sortie en 2023.", "Long-term-support (LTS) version of Java, released in 2023."),
+    java25: L("Version à support long (LTS) de Java, sortie en 2025.", "Long-term-support (LTS) version of Java, released in 2025."),
+    "spring-boot": L("Framework Java pour créer rapidement des applications et des API, avec une configuration automatique.", "Java framework for quickly building applications and APIs with automatic configuration."),
+    "spring-batch": L("Module Spring pour les traitements par lots : lecture, transformation et écriture de gros volumes, avec reprise sur erreur.", "Spring module for batch processing: reading, transforming and writing large volumes, with restart after failure."),
+    jaxrs: L("Norme Java pour écrire des API REST ; RESTEasy en est l'implémentation utilisée avec WildFly.", "Java standard for writing REST APIs; RESTEasy is the implementation used with WildFly."),
+    jaxws: L("Norme Java pour les services web SOAP ; Apache CXF en est l'implémentation.", "Java standard for SOAP web services; Apache CXF is the implementation."),
+    hibernate: L("ORM : fait correspondre les objets Java aux tables de la base ; JPA est la norme associée.", "ORM: maps Java objects to database tables; JPA is the related standard."),
+    wildfly: L("Serveur d'applications Java open source (ex-JBoss) qui déploie des applications web (WAR).", "Open-source Java application server (formerly JBoss) that deploys web applications (WAR)."),
+    jakarta: L("Successeur de Java EE : les normes des API serveur Java (REST, SOAP, JPA…). Les packages passent de javax.* à jakarta.* à partir de Jakarta EE 9.", "Successor of Java EE: the standards for Java server APIs (REST, SOAP, JPA…). Packages move from javax.* to jakarta.* as of Jakarta EE 9."),
+    jasperreports: L("Moteur de rapports Java : un modèle et des données produisent un PDF, un Excel ou un CSV.", "Java reporting engine: a template and data produce a PDF, Excel or CSV file."),
+    maven: L("Outil de build Java : compile, teste et assemble le projet, et gère ses dépendances.", "Java build tool: compiles, tests and packages the project and manages its dependencies."),
+    junit: L("Bibliothèque de tests unitaires pour Java.", "Unit-testing library for Java."),
+    mockito: L("Simule les dépendances d'une classe pour la tester isolément.", "Mocks a class's dependencies so it can be tested in isolation."),
+    csharp: L("Langage orienté objet de Microsoft, utilisé avec .NET.", "Microsoft's object-oriented language, used with .NET."),
+    "dotnet-core": L("Plateforme de développement de Microsoft, multiplateforme ; elle s'appelait .NET Core avant la version 5.", "Microsoft's cross-platform development platform; it was called .NET Core before version 5."),
+    dotnet: L("Plateforme de développement de Microsoft, multiplateforme ; elle s'appelait .NET Core avant la version 5.", "Microsoft's cross-platform development platform; it was called .NET Core before version 5."),
+    nhibernate: L("ORM pour .NET, équivalent d'Hibernate.", "ORM for .NET, the equivalent of Hibernate."),
+    wpf: L("Technologie Microsoft pour créer des applications de bureau Windows.", "Microsoft technology for building Windows desktop applications."),
+    wcf: L("Technologie Microsoft pour créer des services web et des échanges entre applications .NET.", "Microsoft technology for building web services and exchanges between .NET applications."),
+    quartz: L("Planificateur de tâches : déclenche des traitements à heure fixe, par exemple des batchs nocturnes.", "Job scheduler: triggers processing at set times, for example nightly batches."),
+    liquibase: L("Versionne les changements de schéma d'une base de données et les rejoue de façon contrôlée.", "Versions database schema changes and replays them in a controlled way."),
+    stockfish: L("Moteur d'échecs open source, l'un des plus puissants.", "Open-source chess engine, one of the strongest."),
+    cpp: L("Langage compilé orienté performance.", "Compiled, performance-oriented language."),
+    angular: L("Framework web de Google, en TypeScript, pour des applications monopages.", "Google's TypeScript web framework for single-page applications."),
+    angular18: L("Version 18 d'Angular (mai 2024) : flux de contrôle @if / @for et vues différées stables.", "Angular version 18 (May 2024): built-in @if / @for control flow and deferrable views are stable."),
+    angularjs: L("Première génération d'Angular (1.x), sans support depuis fin 2021 ; c'est un framework différent d'Angular.", "First generation of Angular (1.x), unsupported since the end of 2021; a different framework from Angular."),
+    nodejs: L("Environnement d'exécution JavaScript hors navigateur, utilisé pour les outils de build du front.", "JavaScript runtime outside the browser, used for front-end build tools."),
+    gulp: L("Outil de build JavaScript qui enchaîne des tâches (compilation, minification).", "JavaScript build tool that chains tasks (compilation, minification)."),
+    postgresql: L("Base de données relationnelle open source.", "Open-source relational database."),
+    oracle: L("Base de données relationnelle d'Oracle ; son langage procédural est le PL/SQL.", "Oracle's relational database; its procedural language is PL/SQL."),
+    sqlserver: L("Base de données relationnelle de Microsoft ; son dialecte SQL est le T-SQL.", "Microsoft's relational database; its SQL dialect is T-SQL."),
+    docker: L("Empaquette une application et ses dépendances dans un conteneur portable.", "Packages an application and its dependencies in a portable container."),
+    kubernetes: L("Orchestre des conteneurs sur un ensemble de machines : déploiement, mise à l'échelle, reprise.", "Orchestrates containers across machines: deployment, scaling, recovery."),
+    jenkins: L("Serveur d'intégration continue qui automatise le build et les tests.", "Continuous-integration server that automates builds and tests."),
+    aws: L("Services de cloud d'Amazon : calcul, stockage, bases de données, réseau.", "Amazon's cloud services: compute, storage, databases, networking."),
+    sonarqube: L("Analyse la qualité du code : bugs, vulnérabilités, dette technique.", "Analyses code quality: bugs, vulnerabilities, technical debt."),
+    keycloak: L("Serveur d'authentification open source : connexion unique, OAuth2 et OpenID Connect.", "Open-source authentication server: single sign-on, OAuth2 and OpenID Connect."),
+    git: L("Gestionnaire de versions décentralisé.", "Distributed version-control system."),
+    tdd: L("Développement piloté par les tests : le test s'écrit avant le code.", "Test-driven development: the test is written before the code."),
+    soa: L("Architecture orientée services : des services indépendants qui échangent des données.", "Service-oriented architecture: independent services exchanging data."),
+    soap: L("Protocole d'échange de services web en XML.", "XML-based web-service messaging protocol."),
+    rest: L("Style d'API web fondé sur HTTP et des ressources, le plus souvent en JSON.", "Web API style based on HTTP and resources, most often in JSON."),
+    cicd: L("Intégration et livraison continues : build, tests et déploiement automatisés.", "Continuous integration and delivery: automated build, tests and deployment."),
+    devsecops: L("Intègre les contrôles de sécurité tout au long de la chaîne de livraison.", "Builds security checks into the whole delivery pipeline."),
+  };
+  Object.keys(tips).forEach((k) => { if (tech[k]) tech[k].tip = tips[k]; });
 
   /* Filtres de la page détaillée, regroupés par famille. */
   const chipGroups = [
@@ -149,10 +212,10 @@
       title: L("Langages", "Languages"),
       short: true,
       items: [
-        { label: "Java (8 / 11 / 17 / 21 / 25)", tech: "java17" },
+        { label: "Java (8 / 11 / 17 / 21 / 25)", tech: "java17", tip: L("Langage objet très répandu en entreprise ; 8, 11, 17, 21 et 25 sont des versions à support long (LTS).", "Object-oriented language widely used in enterprises; 8, 11, 17, 21 and 25 are long-term-support (LTS) versions.") },
         "csharp", "cpp",
-        { label: "TypeScript / JavaScript" },
-        { label: "SQL / T-SQL" },
+        { label: "TypeScript / JavaScript", tip: L("TypeScript : JavaScript avec des types, compilé vers JavaScript ; utilisé avec Angular.", "TypeScript: JavaScript with types, compiled to JavaScript; used with Angular.") },
+        { label: "SQL / T-SQL", tip: L("SQL : langage des bases relationnelles ; T-SQL : son dialecte pour SQL Server.", "SQL: the language of relational databases; T-SQL: its dialect for SQL Server.") },
         { label: "HTML / CSS" },
       ],
     },
@@ -160,30 +223,35 @@
       title: L("Back-end", "Back-end"),
       short: true,
       items: [
-        "spring-boot", "spring-batch", "hibernate", "quartz", "liquibase", "jaxrs", "jaxws",
-        "dotnet-core", { label: "Entity Framework", tech: "dotnet" }, "nhibernate", "wpf", "wcf",
-        { label: "WildFly / JBoss", tech: "wildfly" },
+        "spring-boot", "spring-batch", "hibernate", "quartz", "liquibase", "jaxrs", "jaxws", "jakarta", "jasperreports",
+        "dotnet-core", { label: "Entity Framework", tech: "dotnet", tip: L("ORM de Microsoft pour .NET : fait correspondre des objets C# aux tables de la base.", "Microsoft's ORM for .NET: maps C# objects to database tables.") }, "nhibernate", "wpf", "wcf",
+        { label: "WildFly / JBoss", tech: "wildfly", tip: tips.wildfly },
       ],
     },
     {
       title: L("Front-end", "Front-end"),
       short: true,
-      items: ["angular", "angular18", "angularjs", { label: "React" }, "nodejs", { label: "Bootstrap" }],
+      items: [
+        "angular", "angular18", "angularjs",
+        { label: "React", tip: L("Bibliothèque JavaScript de Meta pour construire des interfaces web.", "Meta's JavaScript library for building web interfaces.") },
+        "nodejs",
+        { label: "Bootstrap", tip: L("Bibliothèque CSS de composants et de grille adaptative.", "CSS library of components and a responsive grid.") },
+      ],
     },
     {
       title: L("Bases de données", "Databases"),
       short: true,
       items: [
         "postgresql", "oracle", "sqlserver",
-        { label: L("Procédures stockées, triggers", "Stored procedures, triggers") },
-        { label: L("Optimisation / performance", "Optimisation / performance") },
+        { label: L("Procédures stockées, triggers", "Stored procedures, triggers"), tip: L("Code SQL exécuté dans la base : une procédure s'appelle à la demande, un trigger se déclenche sur un événement.", "SQL code run inside the database: a procedure is called on demand, a trigger fires on an event.") },
+        { label: L("Optimisation / performance", "Optimisation / performance"), tip: L("Réduire les temps de réponse d'une base : index, plans d'exécution, réécriture de requêtes.", "Reducing a database's response times: indexes, execution plans, query rewriting.") },
       ],
     },
     {
       title: L("DevOps & cloud", "DevOps & cloud"),
       short: true,
       items: [
-        { label: "Git" }, "jenkins", "docker", "kubernetes", "maven", "gulp", "sonarqube",
+        { label: "Git", tip: tips.git }, "jenkins", "docker", "kubernetes", "maven", "gulp", "sonarqube",
         "aws",
       ],
     },
@@ -192,10 +260,10 @@
       short: true,
       items: [
         "keycloak",
-        { label: L("Authentification forte", "Strong authentication") },
-        { label: "OWASP Top 10" },
-        { label: L("Analyse des dépendances", "Dependency analysis") },
-        { label: L("Gestion des secrets", "Secrets management") },
+        { label: L("Authentification forte", "Strong authentication"), tip: L("Connexion avec au moins deux facteurs, par exemple un mot de passe et un code à usage unique.", "Sign-in with at least two factors, for example a password and a one-time code.") },
+        { label: "OWASP Top 10", tip: L("Liste des dix risques de sécurité les plus courants des applications web.", "List of the ten most common web-application security risks.") },
+        { label: L("Analyse des dépendances", "Dependency analysis"), tip: L("Recherche des failles connues dans les bibliothèques utilisées par une application.", "Searching for known vulnerabilities in the libraries an application uses.") },
+        { label: L("Gestion des secrets", "Secrets management"), tip: L("Stockage sécurisé des mots de passe et des clés, hors du code source.", "Secure storage of passwords and keys, outside the source code.") },
       ],
     },
     {
@@ -203,42 +271,45 @@
       short: true,
       items: [
         "junit", "mockito", "sonarqube", "tdd",
-        { label: L("Tests de non-régression", "Regression testing") },
-        { label: L("Revue et audit de code", "Code review & audit") },
-        { label: L("Dette technique", "Technical debt") },
+        { label: L("Tests de non-régression", "Regression testing"), tip: L("Vérifient qu'une évolution n'a pas cassé ce qui fonctionnait déjà.", "Check that a change has not broken what already worked.") },
+        { label: L("Revue et audit de code", "Code review & audit"), tip: L("Relecture du code par un autre développeur pour repérer les défauts et partager les pratiques.", "Reading code written by another developer to spot defects and share practices.") },
+        { label: L("Dette technique", "Technical debt"), tip: L("Coût futur des raccourcis pris sur la qualité du code.", "Future cost of shortcuts taken on code quality.") },
       ],
     },
     {
       title: L("APIs & flux", "APIs & integration"),
-      items: ["rest", "soap", { label: "Postman" }],
+      items: ["rest", "soap", { label: "Postman", tip: L("Outil pour tester et documenter des API.", "Tool for testing and documenting APIs.") }],
     },
     {
       title: L("Architecture & conception", "Architecture & design"),
       short: true,
       items: [
-        { label: L("Architecture hexagonale", "Hexagonal architecture") },
-        { label: "SOLID" },
-        { label: L("Microservices", "Microservices") },
+        { label: L("Architecture hexagonale", "Hexagonal architecture"), tip: L("Le cœur métier ne dépend d'aucune technologie : il communique par des ports, que des adaptateurs implémentent.", "The business core depends on no technology: it communicates through ports that adapters implement.") },
+        { label: "SOLID", tip: L("Cinq principes de conception orientée objet : responsabilité unique, ouvert/fermé, substitution de Liskov, ségrégation des interfaces, inversion des dépendances.", "Five object-oriented design principles: single responsibility, open/closed, Liskov substitution, interface segregation, dependency inversion.") },
+        { label: L("Microservices", "Microservices"), tip: L("Application découpée en petits services indépendants, déployés séparément.", "Application split into small independent services, deployed separately.") },
         "soa",
-        { label: "Design patterns" },
-        { label: L("Dossiers d'architecture technique (DAT)", "Technical architecture documents (DAT)") },
+        { label: "Design patterns", tip: L("Solutions classiques à des problèmes de conception récurrents.", "Classic solutions to recurring design problems.") },
+        { label: L("Dossiers d'architecture technique (DAT)", "Technical architecture documents (DAT)"), tip: L("Document qui décrit et justifie les choix techniques d'une évolution majeure.", "Document describing and justifying the technical choices of a major change.") },
       ],
     },
     {
       title: L("Méthodes & DevSecOps", "Methods & DevSecOps"),
       items: [
-        { label: "Scrum" }, { label: "Kanban" }, { label: "PI Planning" }, { label: "GitFlow" },
-        { label: L("Procédures de livraison et retour arrière", "Release & rollback procedures") },
-        { label: L("Sécurité intégrée à la CI", "Security built into CI") },
+        { label: "Scrum", tip: L("Méthode agile : travail par itérations courtes (sprints), avec des rôles et des cérémonies définis.", "Agile method: work in short iterations (sprints), with defined roles and ceremonies.") },
+        { label: "Kanban", tip: L("Méthode agile : flux de tâches visualisé sur un tableau, avec une limite de travail en cours.", "Agile method: task flow shown on a board, with a limit on work in progress.") },
+        { label: "PI Planning", tip: L("Planification commune de plusieurs équipes pour le prochain incrément de livraison (cadre SAFe).", "Joint planning by several teams for the next delivery increment (SAFe framework).") },
+        { label: "GitFlow", tip: L("Modèle de branches Git : develop, feature, release et hotfix.", "Git branching model: develop, feature, release and hotfix.") },
+        { label: L("Procédures de livraison et retour arrière", "Release & rollback procedures"), tip: L("Étapes de mise en production, avec la marche à suivre pour revenir à la version précédente en cas de problème.", "Steps for going to production, with the way back to the previous version if something goes wrong.") },
+        { label: L("Sécurité intégrée à la CI", "Security built into CI"), tip: L("Contrôles de sécurité exécutés automatiquement à chaque build, par exemple l'analyse des dépendances.", "Security checks run automatically on every build, for example dependency analysis.") },
       ],
     },
     {
       title: L("Encadrement & innovation", "Leadership & innovation"),
       items: [
         { label: L("Mentorat, onboarding", "Mentoring, onboarding") },
-        { label: "Pair programming" },
+        { label: "Pair programming", tip: L("Deux développeurs travaillent ensemble sur le même code.", "Two developers work together on the same code.") },
         { label: L("Ateliers techniques", "Technical workshops") },
-        { label: L("Études de faisabilité, PoC", "Feasibility studies, PoC") },
+        { label: L("Études de faisabilité, PoC", "Feasibility studies, PoC"), tip: L("PoC (preuve de concept) : prototype qui vérifie qu'une solution technique est viable.", "PoC (proof of concept): a prototype that checks a technical solution is viable.") },
         { label: L("Veille technologique", "Technology watch") },
         { label: L("Chiffrage", "Estimation") },
       ],
@@ -247,7 +318,9 @@
       title: L("Outils", "Tools"),
       items: [
         { label: "IntelliJ" }, { label: "VS Code" }, { label: "Visual Studio" },
-        { label: "Eclipse" }, { label: "Kibana" }, { label: "JIRA" },
+        { label: "Eclipse" },
+        { label: "Kibana", tip: L("Interface de visualisation des logs et des données stockés dans Elasticsearch.", "Interface for visualising logs and data stored in Elasticsearch.") },
+        { label: "JIRA", tip: L("Outil de suivi de tickets et de projets agiles.", "Ticket and agile-project tracking tool.") },
       ],
     },
   ];
@@ -276,8 +349,8 @@
       ),
       short: [
         L(
-          "Supervision de la filière fiduciaire, reporting BCE : API REST / SOAP en Java 17, Spring Boot / Spring Batch (Java 21), front AngularJS, étude de refonte et framework Angular 18, Keycloak, PostgreSQL.",
-          "Cash-logistics supervision, ECB reporting: REST / SOAP APIs in Java 17, Spring Boot / Spring Batch (Java 21), AngularJS front-end, front-end overhaul study and Angular 18 framework, Keycloak, PostgreSQL."
+          "Supervision de la filière fiduciaire, reporting BCE : API REST / SOAP, Spring Boot / Spring Batch, migrations Java 8 → 17 → 21 et WildFly 20 → 26 → 31, refonte du front d'AngularJS vers Angular 18, JasperReports, Keycloak, PostgreSQL.",
+          "Cash-logistics supervision, ECB reporting: REST / SOAP APIs, Spring Boot / Spring Batch, Java 8 → 17 → 21 and WildFly 20 → 26 → 31 migrations, front-end overhaul from AngularJS to Angular 18, JasperReports, Keycloak, PostgreSQL."
         ),
         L(
           "Architecture (DAT), revues de code, CI/CD Jenkins / SonarQube, procédures de livraison WildFly, DevSecOps, mentorat des développeurs.",
@@ -314,8 +387,8 @@
               "DevSecOps lead: access security with Keycloak (OAuth2 / OIDC), dependency vulnerability analysis and security checks integrated into CI."
             ),
             L(
-              "Études techniques, veille et PoC : étude de migration du front AngularJS vers Angular, montée de version des briques Java / WildFly.",
-              "Technical studies, watch and PoCs: AngularJS to Angular front-end migration study, version upgrades of the Java / WildFly components."
+              "Études techniques, veille et PoC : études préalables aux migrations (Java / WildFly, front AngularJS vers Angular).",
+              "Technical studies, watch and PoCs: preliminary studies for the migrations (Java / WildFly, AngularJS to Angular front-end)."
             ),
             L(
               "Chiffrage des évolutions et présentation des solutions techniques aux équipes métier et à la MOA.",
@@ -326,13 +399,17 @@
         {
           title: L("Développement & maintenance évolutive", "Development & ongoing maintenance"),
           tags: [
-            "java17", "java21", "spring-boot", "jaxrs", "jaxws", "wildfly", "spring-batch", "junit", "mockito",
-            "angularjs", "angular18", "keycloak", "postgresql", "hibernate", "nodejs", "gulp", "maven", "git",
+            "java17", "java21", "spring-boot", "jaxrs", "jaxws", "wildfly", "jakarta", "spring-batch", "junit", "mockito",
+            "angularjs", "angular18", "keycloak", "postgresql", "hibernate", "jasperreports", "nodejs", "gulp", "maven", "git",
           ],
           bullets: [
             L(
-              "Développement de composants complexes en Java 17 : API REST (JAX-RS / RESTEasy) et web-services SOAP (JAX-WS / CXF) déployés sur WildFly 26.",
-              "Development of complex Java 17 components: REST APIs (JAX-RS / RESTEasy) and SOAP web services (JAX-WS / CXF) deployed on WildFly 26."
+              "Développement de composants complexes en Java : API REST (JAX-RS / RESTEasy) et web-services SOAP (JAX-WS / CXF) déployés sur WildFly.",
+              "Development of complex Java components: REST APIs (JAX-RS / RESTEasy) and SOAP web services (JAX-WS / CXF) deployed on WildFly."
+            ),
+            L(
+              "Migration de la plateforme en deux étapes : Java 8 → 17 puis 21, et WildFly 20 → 26 puis 31 (passage des packages javax à jakarta).",
+              "Platform migration in two steps: Java 8 → 17 then 21, and WildFly 20 → 26 then 31 (move from javax to jakarta packages)."
             ),
             L(
               "Développement de la partie batch en Java 21 avec Spring Boot et Spring Batch : traitements planifiés des données métier (flux, agrégation, reporting), avec des volumes variables allant jusqu'à 1 million de lignes.",
@@ -347,8 +424,8 @@
               "Development and maintenance of the AngularJS front-end (Gulp / Node.js build) and integration with business services."
             ),
             L(
-              "Étude de refonte de la partie front-end et création d'un framework en Angular 18 pour la refonte du front AngularJS.",
-              "Study for the overhaul of the front-end and creation of an Angular 18 framework for the overhaul of the AngularJS front-end."
+              "Refonte du front-end d'AngularJS vers Angular 18, à partir d'un framework Angular créé pour l'occasion.",
+              "Overhaul of the front-end from AngularJS to Angular 18, based on an Angular framework built for the purpose."
             ),
             L(
               "Mise en place de l'authentification Keycloak (OAuth2 / OIDC) et sécurisation des échanges front / back.",
@@ -361,6 +438,10 @@
             L(
               "Gestion des domaines métier (opérateurs, missions, contrôles, anomalies, machines à billets, flux et statistiques) et reporting agrégé vers la BCE (EXDI / ECR).",
               "Handling of the business domains (operators, missions, controls, anomalies, banknote machines, flows and statistics) and aggregated reporting to the ECB (EXDI / ECR)."
+            ),
+            L(
+              "Création d'états de suivi avec JasperReports.",
+              "Creation of monitoring reports with JasperReports."
             ),
             L(
               "Animation des cérémonies Agile (affinage, estimation) et rédaction de la documentation technique.",
@@ -378,10 +459,10 @@
       period: L("2023 – 2024", "2023 – 2024"),
       duration: L("un peu moins d'un an", "a little under a year"),
       role: L(
-        "Ingénieur études et développement .NET Core / Angular",
-        "Software engineer, .NET Core / Angular"
+        "Ingénieur études et développement .NET / Angular",
+        "Software engineer, .NET / Angular"
       ),
-      roleShort: L("Ingénieur études et développement .NET Core / Angular", "Software engineer, .NET Core / Angular"),
+      roleShort: L("Ingénieur études et développement .NET / Angular", "Software engineer, .NET / Angular"),
       projects: "DDAC",
       context: L(
         "Intégration de l'équipe DIFFUSION du service SPARE en renfort pour la création de l'outil DDAC (.NET), plateforme dédiée aux banques visant à simplifier la création des comptes bancaires.",
@@ -389,8 +470,8 @@
       ),
       short: [
         L(
-          "Création de la plateforme DDAC (ouverture de comptes bancaires) : back-end C# / .NET Core, front Angular 18, SQL Server.",
-          "Building the DDAC platform (bank-account opening): C# / .NET Core back-end, Angular 18 front-end, SQL Server."
+          "Création de la plateforme DDAC (ouverture de comptes bancaires) : back-end C# / .NET, front Angular 18, SQL Server.",
+          "Building the DDAC platform (bank-account opening): C# / .NET back-end, Angular 18 front-end, SQL Server."
         ),
       ],
       sections: [
@@ -403,8 +484,8 @@
               "Requirements analysis and back-end and front-end (Angular 18) development of the DDAC application."
             ),
             L(
-              "Conception et implémentation des services applicatifs en .NET Core, avec accès aux données sur SQL Server.",
-              "Design and implementation of the application services in .NET Core, with data access on SQL Server."
+              "Conception et implémentation des services applicatifs en .NET, avec accès aux données sur SQL Server.",
+              "Design and implementation of the application services in .NET, with data access on SQL Server."
             ),
             L(
               "Contribution à la qualité et à la documentation technique du projet.",
@@ -481,7 +562,7 @@
         "Étude & développement — Système de dashboard pour la gestion des crédits",
         "Study & development — Credit-management dashboard system"
       ),
-      roleShort: L("Étude & développement — Pilotage des crédits (C# / .NET Core)", "Study & development — Credit steering (C# / .NET Core)"),
+      roleShort: L("Étude & développement — Pilotage des crédits (C# / .NET)", "Study & development — Credit steering (C# / .NET)"),
       projects: L("Dashboard crédits", "Credit dashboard"),
       context: L(
         "Conception et mise en place d'un système de pilotage des crédits via widgets, adossé à une collecte de données multi-sources.",
@@ -489,8 +570,8 @@
       ),
       short: [
         L(
-          "Pilotage des crédits par widgets et collecte de données multi-sources de type datalake (C# / .NET Core, Oracle, AWS).",
-          "Widget-based credit steering and datalake-style multi-source data collection (C# / .NET Core, Oracle, AWS)."
+          "Pilotage des crédits par widgets et collecte de données multi-sources de type datalake (C# / .NET, Oracle, AWS).",
+          "Widget-based credit steering and datalake-style multi-source data collection (C# / .NET, Oracle, AWS)."
         ),
       ],
       sections: [
@@ -530,8 +611,8 @@
       ),
       short: [
         L(
-          "Pilotage de budget et de stock, migration d'outils de l'ERP DDesk, architecture SOA (.NET Core, SQL Server, Angular, Docker).",
-          "Budget and stock steering, migration of ERP DDesk tools, SOA architecture (.NET Core, SQL Server, Angular, Docker)."
+          "Pilotage de budget et de stock, migration d'outils de l'ERP DDesk, architecture SOA (.NET, SQL Server, Angular, Docker).",
+          "Budget and stock steering, migration of ERP DDesk tools, SOA architecture (.NET, SQL Server, Angular, Docker)."
         ),
       ],
       sections: [

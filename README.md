@@ -17,6 +17,8 @@ Les libellés d'interface (boutons, titres) sont dans `assets/js/i18n.js`.
 
 - Chaque bloc d'expérience porte des `tags` (technologies). Ce sont eux qui alimentent les filtres.
 - Pour ajouter une technologie : l'ajouter au catalogue `tech` dans `data.js` (avec les filtres `chips` auxquels elle appartient).
+- **Infobulles** (page détaillée) : une courte définition par mot-clé technique, dans le champ `tip` du catalogue `tech` (bloc `tips`) ou directement sur un libellé libre des `skills`. Elles s'affichent au survol, au focus clavier ou au toucher, et jamais dans les PDF.
+- **Source de référence** : ce portfolio est la référence du CV. Le carnet de révision personnel doit s'y aligner (dates, intitulés, périmètre), pas l'inverse.
 - Pour ajouter LinkedIn / GitHub : renseigner `links` dans `profile`, par exemple
   `{ label: "GitHub", url: "https://github.com/<compte>" }`.
 
